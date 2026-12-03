@@ -1,0 +1,27 @@
+{% extends "articles/base.html" %}
+    {% load static %}
+    {% block scripts %}
+      <script defer src="{% static 'articles/helloworld.js' %}"></script>
+      <script defer src="{% static 'articles/fold-post.js' %}"></script>
+    {% endblock %}
+{% block title %}Архив статей · Полевые заметки{% endblock %}
+{% block body_class %}archive-page{% endblock %}
+{% block content %}
+<h1>Архив статей</h1>
+    <p><a href="{% url 'students' %}">Фильтр студентов</a></p>
+<div class="archive">
+  {% for post in posts %}
+  <article class="one-post">
+    <h2 class="post-title"><a href="{% url 'get_article' post.pk %}">{{ post.title }}</a></h2>
+    <button class="fold-button" type="button" aria-expanded="true" aria-controls="details-{{ post.pk }}">Свернуть</button>
+        <div class="post-details" id="details-{{ post.pk }}">
+        <div class="article-info">
+      <span class="article-author">{{ post.author.username }}</span>
+      <time class="article-created-date" datetime="{{ post.created_date|date:'Y-m-d' }}">{{ post.created_date|date:"d.m.Y" }}</time>
+    </div>
+    <p class="article-text">{{ post.get_excerpt }}</p>
+  </div>
+      </article>
+  {% empty %}<p class="one-post">В архиве пока нет записей.</p>{% endfor %}
+</div>
+{% endblock %}

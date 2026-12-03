@@ -1,0 +1,12 @@
+{% extends "articles/base.html" %}
+{% block title %}Вход · Полевые заметки{% endblock %}
+{% block navigation %}<a href="{% url 'archive' %}">Все записи</a>{{ block.super }}{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<form class="paper panel" method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button type="submit">Войти</button>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "articles/base.html" %}
+{% block title %}{{ post.title }} · Полевые заметки{% endblock %}
+{% block body_class %}article-page{% endblock %}
+{% block navigation %}<a href="{% url 'archive' %}">Все записи</a>{{ block.super }}{% endblock %}
+{% block content %}
+<article class="paper">
+  <h1>{{ post.title }}</h1>
+  <div class="article-info">
+    <span>{{ post.author.username }}</span>
+    <time datetime="{{ post.created_date|date:'Y-m-d' }}">{{ post.created_date|date:"d.m.Y" }}</time>
+  </div>
+  <div class="full-text">{{ post.text|linebreaks }}</div>
+</article>
+{% endblock %}

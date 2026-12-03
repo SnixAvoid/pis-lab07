@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="ru"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Полевые заметки{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'articles/article.css' %}">
+  {% block scripts %}{% endblock %}
+</head><body class="{% block body_class %}{% endblock %}">
+  <header class="site-header frame">
+    <a class="brand" href="{% url 'archive' %}"><img src="{% static 'articles/notebook.png' %}" width="46" height="46" alt=""><span>Полевые заметки</span></a>
+    <nav aria-label="Навигация">{% block navigation %}{% if user.is_authenticated %}<a href="{% url 'create_post' %}">Новая статья</a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Выйти</button></form>
+          {% else %}<a href="{% url 'register' %}">Регистрация</a><a href="{% url 'login' %}">Войти</a>
+          {% endif %}{% endblock %}</nav>
+  </header>
+  <main class="frame">{% block content %}{% endblock %}</main>
+</body></html>
