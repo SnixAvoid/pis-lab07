@@ -3,7 +3,7 @@
 {% block body_class %}article-page{% endblock %}
 {% block navigation %}<a href="{% url 'archive' %}">Все записи</a>{{ block.super }}{% endblock %}
 {% block content %}
-<article class="paper">
+<article>
   <h1>{{ post.title }}</h1>
   <div class="article-info">
     <span>{{ post.author.username }}</span>

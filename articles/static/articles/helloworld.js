@@ -8,44 +8,64 @@ const students = [
 ];
 
 function average(student) {
-    return student.marks.reduce((sum, mark) => sum + mark, 0) / student.marks.length;
+    let sum = 0;
+    for (const mark of student.marks) {
+        sum += mark;
+    }
+    return sum / student.marks.length;
 }
 
 function filterByGroup(list, group) {
-    const key = group.trim().toLocaleUpperCase("ru");
-    return key ? list.filter(student => student.group.toLocaleUpperCase("ru") === key) : list;
+    const result = [];
+    for (const student of list) {
+        if (student.group === group) {
+            result.push(student);
+        }
+    }
+    return result;
 }
 
 function filterByAverage(list, threshold) {
-    return threshold === null ? list : list.filter(student => average(student) > threshold);
+    const result = [];
+    for (const student of list) {
+        if (average(student) > threshold) {
+            result.push(student);
+        }
+    }
+    return result;
 }
 
-function printStudents(list) {
-    console.table(list.map(student => ({...student, average: average(student).toFixed(2)})));
-}
-
-function renderStudents(list) {
+function showStudents(list) {
     const rows = document.querySelector("#student-rows");
-    rows.replaceChildren();
+    rows.textContent = "";
     for (const student of list) {
         const row = rows.insertRow();
-        const values = [student.name, student.surname, student.group, student.marks.join(", "), average(student).toFixed(2)];
-        for (const value of values) row.insertCell().textContent = value;
+        row.insertCell().textContent = student.name;
+        row.insertCell().textContent = student.surname;
+        row.insertCell().textContent = student.group;
+        row.insertCell().textContent = student.marks.join(", ");
+        row.insertCell().textContent = average(student).toFixed(2);
     }
     document.querySelector("#count").textContent = "Найдено: " + list.length;
-    printStudents(list);
+    console.table(list);
 }
 
 const form = document.querySelector("#filters");
 if (form) {
-    renderStudents(students);
-    form.addEventListener("submit", (event) => {
+    showStudents(students);
+    form.addEventListener("submit", function (event) {
         event.preventDefault();
-        const group = document.querySelector("#group").value;
-        const raw = document.querySelector("#threshold").value;
-        const threshold = raw === "" ? null : Number(raw);
-        renderStudents(filterByAverage(filterByGroup(students, group), threshold));
+        const group = document.querySelector("#group").value.trim().toUpperCase();
+        const threshold = document.querySelector("#threshold").value;
+        let result = students;
+        if (group !== "") {
+            result = filterByGroup(result, group);
+        }
+        if (threshold !== "") {
+            result = filterByAverage(result, Number(threshold));
+        }
+        showStudents(result);
     });
 } else {
-    printStudents(students);
+    console.table(students);
 }

@@ -1,10 +1,10 @@
-const archive = document.querySelector(".archive");
+const buttons = document.querySelectorAll(".fold-button");
 
-archive?.addEventListener("click", (event) => {
-    const button = event.target.closest(".fold-button");
-    if (!button) return;
-    const article = button.closest(".one-post");
-    const folded = article.classList.toggle("folded");
-    button.textContent = folded ? "Развернуть" : "Свернуть";
-    button.setAttribute("aria-expanded", String(!folded));
-});
+for (const button of buttons) {
+    button.addEventListener("click", function () {
+        const post = button.closest(".one-post");
+        const folded = post.classList.toggle("folded");
+        button.textContent = folded ? "Развернуть" : "Свернуть";
+        button.setAttribute("aria-expanded", String(!folded));
+    });
+}

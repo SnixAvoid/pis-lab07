@@ -4,7 +4,7 @@
 {% block scripts %}<script defer src="{% static 'articles/helloworld.js' %}"></script>{% endblock %}
 {% block content %}
 <h1>Фильтр студентов</h1>
-<section class="paper">
+<section>
   <form class="filters" id="filters">
     <div><label for="group">Группа</label><input id="group" placeholder="Например, БСТ2355"></div>
     <div><label for="threshold">Средний балл выше</label><input id="threshold" type="number" min="0" max="5" step="0.01"></div>

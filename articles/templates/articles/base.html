@@ -6,8 +6,8 @@
   <link rel="stylesheet" href="{% static 'articles/article.css' %}">
   {% block scripts %}{% endblock %}
 </head><body class="{% block body_class %}{% endblock %}">
-  <header class="site-header frame">
-    <a class="brand" href="{% url 'archive' %}"><img src="{% static 'articles/notebook.png' %}" width="46" height="46" alt=""><span>Полевые заметки</span></a>
+  <header class="frame">
+    <a href="{% url 'archive' %}"><img src="{% static 'articles/notebook.png' %}" width="46" height="46" alt="">Полевые заметки</a>
     <nav aria-label="Навигация">{% block navigation %}{% if user.is_authenticated %}<a href="{% url 'create_post' %}">Новая статья</a>
           <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Выйти</button></form>
           {% else %}<a href="{% url 'register' %}">Регистрация</a><a href="{% url 'login' %}">Войти</a>
